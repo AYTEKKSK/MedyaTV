@@ -27,6 +27,7 @@
 		1A0000000000000000000012 /* LinkRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000012 /* LinkRow.swift */; };
 		1A0000000000000000000013 /* VideoRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000013 /* VideoRow.swift */; };
 		1A0000000000000000000014 /* ChannelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000014 /* ChannelsView.swift */; };
+		1A0000000000000000000015 /* PlaylistRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000015 /* PlaylistRow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,6 +51,7 @@
 		2A0000000000000000000012 /* LinkRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkRow.swift; sourceTree = "<group>"; };
 		2A0000000000000000000013 /* VideoRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRow.swift; sourceTree = "<group>"; };
 		2A0000000000000000000014 /* ChannelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelsView.swift; sourceTree = "<group>"; };
+		2A0000000000000000000015 /* PlaylistRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistRow.swift; sourceTree = "<group>"; };
 		2A0000000000000000000020 /* MedyaTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MedyaTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -127,6 +129,7 @@
 				2A0000000000000000000012 /* LinkRow.swift */,
 				2A0000000000000000000013 /* VideoRow.swift */,
 				2A0000000000000000000014 /* ChannelsView.swift */,
+				2A0000000000000000000015 /* PlaylistRow.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -228,6 +231,7 @@
 				1A0000000000000000000012 /* LinkRow.swift in Sources */,
 				1A0000000000000000000013 /* VideoRow.swift in Sources */,
 				1A0000000000000000000014 /* ChannelsView.swift in Sources */,
+				1A0000000000000000000015 /* PlaylistRow.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
