@@ -102,7 +102,7 @@ final class AppState: ObservableObject {
         UserDefaults.standard.set(data, forKey: playlistsKey)
     }
 
-    // MARK: - Arama
+    /// Durum mesajini temizler.
 
     var filteredChannels: [Channel] {
         guard !searchText.isEmpty else { return channels }

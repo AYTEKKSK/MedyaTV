@@ -62,3 +62,29 @@ struct VideoItem: Identifiable, Codable, Hashable {
         self.logoURL = logoURL
     }
 }
+/// Kanallari gruplara ayirir.
+enum ChannelGroup {
+    static func grouped(_ channels: [Channel]) -> [(name: String, channels: [Channel])] {
+        let order = [
+            "Ulusal", "Haber", "Spor", "Çocuk", "Belgesel", "Dizi",
+            "Sinema", "Müzik", "Yaşam", "Yabancı", "Eğitim", "Dini",
+            "Yerel", "Video", "Yetişkin", "Diğer"
+        ]
+        let groups = Dictionary(grouping: channels, by: { $0.group })
+
+        let known = order.compactMap { name -> (String, [Channel])? in
+            guard let list = groups[name], !list.isEmpty else { return nil }
+            return (name, list.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending })
+        }
+
+        let extra = groups.keys
+            .filter { !order.contains($0) }
+            .sorted()
+            .compactMap { name -> (String, [Channel])? in
+                guard let list = groups[name], !list.isEmpty else { return nil }
+                return (name, list.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending })
+            }
+
+        return known + extra
+    }
+}

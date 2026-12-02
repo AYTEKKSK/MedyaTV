@@ -26,6 +26,7 @@
 		1A0000000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000011 /* Assets.xcassets */; };
 		1A0000000000000000000012 /* LinkRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000012 /* LinkRow.swift */; };
 		1A0000000000000000000013 /* VideoRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000013 /* VideoRow.swift */; };
+		1A0000000000000000000014 /* ChannelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000014 /* ChannelsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +49,7 @@
 		2A0000000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2A0000000000000000000012 /* LinkRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkRow.swift; sourceTree = "<group>"; };
 		2A0000000000000000000013 /* VideoRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRow.swift; sourceTree = "<group>"; };
+		2A0000000000000000000014 /* ChannelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelsView.swift; sourceTree = "<group>"; };
 		2A0000000000000000000020 /* MedyaTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MedyaTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -124,6 +126,7 @@
 				2A0000000000000000000010 /* AddPlaylistSheet.swift */,
 				2A0000000000000000000012 /* LinkRow.swift */,
 				2A0000000000000000000013 /* VideoRow.swift */,
+				2A0000000000000000000014 /* ChannelsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -224,6 +227,7 @@
 				1A0000000000000000000010 /* AddPlaylistSheet.swift in Sources */,
 				1A0000000000000000000012 /* LinkRow.swift in Sources */,
 				1A0000000000000000000013 /* VideoRow.swift in Sources */,
+				1A0000000000000000000014 /* ChannelsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

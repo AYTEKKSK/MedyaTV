@@ -29,6 +29,14 @@ struct RootView: View {
                 .tag(AppTab.settings)
         }
         .tint(.green)
+        .alert("Bilgi", isPresented: Binding(
+            get: { state.statusMessage != nil },
+            set: { if !$0 { state.clearStatus() } }
+        )) {
+            Button("Tamam") { state.clearStatus() }
+        } message: {
+            Text(state.statusMessage ?? "")
+        }
         .overlay(alignment: .bottom) {
             MiniPlayerBar()
         }

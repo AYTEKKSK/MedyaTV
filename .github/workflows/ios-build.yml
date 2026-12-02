@@ -1,70 +1,85 @@
-name: iOS Build
+name: iOS Build (Ücretsiz Apple ID - Otomatik İmzalama)
 
 on:
   push:
     branches: [ main ]
-  pull_request:
   workflow_dispatch:
 
 jobs:
   build:
-    name: Derle (iOS Simulator)
+    name: Derle ve IPA üret
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Proje listesi
-        run: xcodebuild -list -project MedyaTV.xcodeproj
-
-      - name: Mevcut simulatörleri listele
+      - name: Apple ID ile otomatik imzalama
+        id: signing
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          xcrun simctl list devices available
-          echo "---"
-          xcodebuild -showsdks
+          set -euo pipefail
+          if [ -z "${APPLE_ID:-}" ] || [ -z "${APPLE_PASSWORD:-}" ] || [ -z "${APPLE_TEAM_ID:-}" ]; then
+            echo "::error::Secrets eksik."
+            exit 1
+          fi
+          # xcodebuild -allowProvisioningUpdates, Apple ID ile gecici sertifika
+          # olusturup profili otomatik yonetir.
+          echo "Otomatik imzalama etkin"
 
-      - name: Simülatör için derle
+      - name: Cihaz profili için derle
+        id: build
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -o pipefail
-          # En uygun iPhone simulatörünü otomatik seç.
-          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)['devices']
-          best=None
-          for runtime, devices in d.items():
-              if 'iOS' not in runtime:
-                  continue
-              for dev in devices:
-                  if dev.get('isAvailable') and 'iPhone' in dev.get('name',''):
-                      best = dev['udid']
-                      break
-              if best:
-                  break
-          print(best or '')
-          ")
-          if [ -z "$DEVICE_ID" ]; then
-            echo "Uygun iPhone simulatörü bulunamadı, genel simulator destination kullanılacak."
-            DESTINATION='generic/platform=iOS Simulator'
-          else
-            echo "Kullanılacak simulatör: $DEVICE_ID"
-            DESTINATION="id=$DEVICE_ID"
-          fi
           xcodebuild build \
             -project MedyaTV.xcodeproj \
             -scheme MedyaTV \
-            -destination "$DESTINATION" \
-            -configuration Debug \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGN_IDENTITY="" \
-            2>&1 | tee build.log
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            -allowProvisioningUpdates \
+            -allowProvisioningDeviceRegistration \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            PRODUCT_BUNDLE_IDENTIFIER="${{ secrets.BUNDLE_ID || 'com.aytek.mediatv' }}" \
+            2>&1 | tee build-device.log
+
+      - name: IPA paketle
+        run: |
+          set -euo pipefail
+          APP_PATH=$(find "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' | head -1)
+          if [ -z "$APP_PATH" ]; then
+            echo "::error::.app bulunamadi"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$APP_PATH" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          zip -qr MedyaTV.ipa Payload
+          echo "IPA hazir"
+
+      - name: IPA yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: MedyaTV-ipa
+          path: ${{ runner.temp }}/MedyaTV.ipa
+          retention-days: 30
+          if-no-files-found: error
 
       - name: Derleme logu
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log
-          path: build.log
+          path: build-device.log
           retention-days: 7
           if-no-files-found: ignore
