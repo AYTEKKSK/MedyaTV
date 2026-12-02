@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Ana Ekran sekmesi: oynatma listeleri, web videoları ve hızlı erişim.
+/// Ana Ekran sekmesi: oynatma listeleri, videolar, hizli erisim ve kanallar.
 struct HomeView: View {
     @EnvironmentObject private var state: AppState
     @EnvironmentObject private var player: StreamPlayer
@@ -12,6 +12,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     playlistsSection
                     videosSection
+                    channelsSection
                     quickAccessSection
                 }
                 .padding(.horizontal)
@@ -74,22 +75,37 @@ struct HomeView: View {
                 .font(.title2.bold())
                 .foregroundColor(.white)
 
-            if DiscoverView.builtInVideos.isEmpty {
-                Text("Henüz video eklenmedi")
+            ForEach(DiscoverView.builtInVideos) { video in
+                VideoRow(video: video)
+            }
+        }
+    }
+
+    // MARK: - Kanallar
+
+    private var channelsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Kanallar")
+                .font(.title2.bold())
+                .foregroundColor(.white)
+
+            if state.channels.isEmpty {
+                Text("Bir oynatma listesine dokunarak kanallari yukleyin")
+                    .font(.footnote)
                     .foregroundColor(.gray)
             } else {
-                ForEach(DiscoverView.builtInVideos) { video in
-                    VideoRow(video: video)
+                ForEach(state.filteredChannels.prefix(60)) { channel in
+                    ChannelRow(channel: channel)
                 }
             }
         }
     }
 
-    // MARK: - Hızlı erişim
+    // MARK: - Hizli erisim
 
     private var quickAccessSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Hızlı Erişim")
+            Text("Hizli Erisim")
                 .font(.title2.bold())
                 .foregroundColor(.white)
 
@@ -107,16 +123,15 @@ struct HomeView: View {
             let channels = try await PlaylistLoader.load(from: url)
             state.updatePlaylistCount(playlist.id, count: channels.count)
             state.channels = channels
-            state.statusMessage = "\(playlist.name): \(channels.count) kanal yüklendi"
+            state.statusMessage = "\(playlist.name): \(channels.count) kanal yuklendi"
         } catch {
             state.statusMessage = "Hata: \(error.localizedDescription)"
         }
     }
 }
 
-/// Tek bir oynatma listesi kartı.
+/// Tek bir oynatma listesi karti.
 struct PlaylistRow: View {
-    @EnvironmentObject private var state: AppState
     let playlist: Playlist
     let onTap: () -> Void
     let onDelete: () -> Void

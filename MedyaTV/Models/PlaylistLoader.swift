@@ -1,10 +1,14 @@
 import Foundation
 
-/// Uzak M3U listelerini indirir ve ayrıştırır.
+/// Uzak M3U listelerini indirir ve ayristirir.
 enum PlaylistLoader {
 
-    /// Yerleşik kaynak: iptv-org kaynaklı Türkiye listesi.
+    /// Yerlesik kaynaklar. iptv-org tarafindan gunluk olarak guncellenir.
     static let builtInSources: [Playlist] = [
+        Playlist(name: "Türkiye Kanalları",
+                 url: "https://iptv-org.github.io/iptv/countries/tr.m3u"),
+        Playlist(name: "Türkçe Kanallar",
+                 url: "https://iptv-org.github.io/iptv/languages/tur.m3u"),
         Playlist(name: "iptv-org.github.io",
                  url: "https://iptv-org.github.io/iptv/index.m3u"),
         Playlist(name: "index",
@@ -13,7 +17,7 @@ enum PlaylistLoader {
 
     static func load(from url: URL) async throws -> [Channel] {
         var request = URLRequest(url: url)
-        request.timeoutInterval = 25
+        request.timeoutInterval = 40
         request.cachePolicy = .reloadIgnoringLocalCacheData
         request.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
                         forHTTPHeaderField: "User-Agent")
@@ -42,11 +46,11 @@ enum PlaylistLoader {
         var errorDescription: String? {
             switch self {
             case .invalidResponse:
-                return "Sunucu yanıtı okunamadı"
+                return "Sunucu yaniti okunamadi"
             case .httpStatus(let code):
-                return "Sunucu hatası (HTTP \(code))"
+                return "Sunucu hatasi (HTTP \(code))"
             case .invalidEncoding:
-                return "Liste okunamadı"
+                return "Liste okunamadi"
             }
         }
     }

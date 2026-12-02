@@ -11,8 +11,8 @@ struct MedyaTVApp: App {
             RootView()
                 .environmentObject(state)
                 .environmentObject(player)
-                .onAppear {
-                    // Başlangıçta örnek listeleri ekle.
+                .task {
+                    // Ilk acilista varsayilan listeleri ekle.
                     if state.playlists.isEmpty {
                         for source in PlaylistLoader.builtInSources {
                             state.addPlaylist(name: source.name, url: source.url)
