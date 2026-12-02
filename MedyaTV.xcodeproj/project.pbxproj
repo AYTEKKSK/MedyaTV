@@ -1,0 +1,354 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 70;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A0000000000000000000001 /* MedyaTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000001 /* MedyaTVApp.swift */; };
+		1A0000000000000000000002 /* Channel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000002 /* Channel.swift */; };
+		1A0000000000000000000003 /* M3UParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000003 /* M3UParser.swift */; };
+		1A0000000000000000000004 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000004 /* AppState.swift */; };
+		1A0000000000000000000005 /* PlaylistLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000005 /* PlaylistLoader.swift */; };
+		1A0000000000000000000006 /* StreamPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000006 /* StreamPlayer.swift */; };
+		1A0000000000000000000007 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000007 /* RootView.swift */; };
+		1A0000000000000000000008 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000008 /* HomeView.swift */; };
+		1A0000000000000000000009 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000009 /* FavoritesView.swift */; };
+		1A000000000000000000000A /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000000000000000000000A /* DiscoverView.swift */; };
+		1A000000000000000000000B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000000000000000000000B /* SettingsView.swift */; };
+		1A000000000000000000000C /* NavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000000000000000000000C /* NavigationView.swift */; };
+		1A000000000000000000000D /* WebBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000000000000000000000D /* WebBrowserView.swift */; };
+		1A000000000000000000000E /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000000000000000000000E /* PlayerView.swift */; };
+		1A000000000000000000000F /* MiniPlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000000000000000000000F /* MiniPlayerBar.swift */; };
+		1A0000000000000000000010 /* AddPlaylistSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000010 /* AddPlaylistSheet.swift */; };
+		1A0000000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2A0000000000000000000011 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2A0000000000000000000001 /* MedyaTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedyaTVApp.swift; sourceTree = "<group>"; };
+		2A0000000000000000000002 /* Channel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Channel.swift; sourceTree = "<group>"; };
+		2A0000000000000000000003 /* M3UParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/M3UParser.swift; sourceTree = "<group>"; };
+		2A0000000000000000000004 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/AppState.swift; sourceTree = "<group>"; };
+		2A0000000000000000000005 /* PlaylistLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/PlaylistLoader.swift; sourceTree = "<group>"; };
+		2A0000000000000000000006 /* StreamPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player/StreamPlayer.swift; sourceTree = "<group>"; };
+		2A0000000000000000000007 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/RootView.swift; sourceTree = "<group>"; };
+		2A0000000000000000000008 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/HomeView.swift; sourceTree = "<group>"; };
+		2A0000000000000000000009 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/FavoritesView.swift; sourceTree = "<group>"; };
+		2A000000000000000000000A /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DiscoverView.swift; sourceTree = "<group>"; };
+		2A000000000000000000000B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
+		2A000000000000000000000C /* NavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/NavigationView.swift; sourceTree = "<group>"; };
+		2A000000000000000000000D /* WebBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/WebBrowserView.swift; sourceTree = "<group>"; };
+		2A000000000000000000000E /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/PlayerView.swift; sourceTree = "<group>"; };
+		2A000000000000000000000F /* MiniPlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MiniPlayerBar.swift; sourceTree = "<group>"; };
+		2A0000000000000000000010 /* AddPlaylistSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/AddPlaylistSheet.swift; sourceTree = "<group>"; };
+		2A0000000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
+		2A0000000000000000000020 /* MedyaTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MedyaTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3A0000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4A0000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				4A0000000000000000000002 /* MedyaTV */,
+				4A0000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4A0000000000000000000002 /* MedyaTV */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000000000000000000001 /* MedyaTVApp.swift */,
+				4A0000000000000000000004 /* Models */,
+				4A0000000000000000000005 /* Player */,
+				4A0000000000000000000006 /* Views */,
+				4A0000000000000000000007 /* Resources */,
+			);
+			path = MedyaTV;
+			sourceTree = "<group>";
+		};
+		4A0000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000000000000000000020 /* MedyaTV.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4A0000000000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000000000000000000002 /* Channel.swift */,
+				2A0000000000000000000003 /* M3UParser.swift */,
+				2A0000000000000000000004 /* AppState.swift */,
+				2A0000000000000000000005 /* PlaylistLoader.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4A0000000000000000000005 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000000000000000000006 /* StreamPlayer.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		4A0000000000000000000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000000000000000000007 /* RootView.swift */,
+				2A0000000000000000000008 /* HomeView.swift */,
+				2A0000000000000000000009 /* FavoritesView.swift */,
+				2A000000000000000000000A /* DiscoverView.swift */,
+				2A000000000000000000000B /* SettingsView.swift */,
+				2A000000000000000000000C /* NavigationView.swift */,
+				2A000000000000000000000D /* WebBrowserView.swift */,
+				2A000000000000000000000E /* PlayerView.swift */,
+				2A000000000000000000000F /* MiniPlayerBar.swift */,
+				2A0000000000000000000010 /* AddPlaylistSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		4A0000000000000000000007 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000000000000000000011 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A0000000000000000000001 /* MedyaTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A0000000000000000000002 /* Build configuration list for PBXNativeTarget "MedyaTV" */;
+			buildPhases = (
+				6A0000000000000000000001 /* Sources */,
+				3A0000000000000000000001 /* Frameworks */,
+				6A0000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MedyaTV;
+			productName = MedyaTV;
+			productReference = 2A0000000000000000000020 /* MedyaTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A0000000000000000000010 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					5A0000000000000000000001 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 7A0000000000000000000001 /* Build configuration list for PBXProject "MedyaTV" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				tr,
+			);
+			mainGroup = 4A0000000000000000000001;
+			productRefGroup = 4A0000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A0000000000000000000001 /* MedyaTV */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6A0000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000000000000000000011 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6A0000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000000000000000000001 /* MedyaTVApp.swift in Sources */,
+				1A0000000000000000000002 /* Channel.swift in Sources */,
+				1A0000000000000000000003 /* M3UParser.swift in Sources */,
+				1A0000000000000000000004 /* AppState.swift in Sources */,
+				1A0000000000000000000005 /* PlaylistLoader.swift in Sources */,
+				1A0000000000000000000006 /* StreamPlayer.swift in Sources */,
+				1A0000000000000000000007 /* RootView.swift in Sources */,
+				1A0000000000000000000008 /* HomeView.swift in Sources */,
+				1A0000000000000000000009 /* FavoritesView.swift in Sources */,
+				1A000000000000000000000A /* DiscoverView.swift in Sources */,
+				1A000000000000000000000B /* SettingsView.swift in Sources */,
+				1A000000000000000000000C /* NavigationView.swift in Sources */,
+				1A000000000000000000000D /* WebBrowserView.swift in Sources */,
+				1A000000000000000000000E /* PlayerView.swift in Sources */,
+				1A000000000000000000000F /* MiniPlayerBar.swift in Sources */,
+				1A0000000000000000000010 /* AddPlaylistSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		7A0000000000000000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7A0000000000000000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7A0000000000000000000020 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "MedyaTV";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aytek.mediatv;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7A0000000000000000000021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "MedyaTV";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aytek.mediatv;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7A0000000000000000000001 /* Build configuration list for PBXProject "MedyaTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A0000000000000000000010 /* Debug */,
+				7A0000000000000000000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A0000000000000000000002 /* Build configuration list for PBXNativeTarget "MedyaTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A0000000000000000000020 /* Debug */,
+				7A0000000000000000000021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5A0000000000000000000010 /* Project object */;
+}
