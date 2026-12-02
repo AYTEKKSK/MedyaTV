@@ -104,6 +104,10 @@ final class AppState: ObservableObject {
 
     /// Durum mesajini temizler.
 
+    /// Durum mesajini temizler.
+    func clearStatus() {
+        statusMessage = nil
+    }
     var filteredChannels: [Channel] {
         guard !searchText.isEmpty else { return channels }
         let query = searchText.lowercased()

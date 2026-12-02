@@ -5,6 +5,7 @@ struct RootView: View {
     @EnvironmentObject private var state: AppState
     @EnvironmentObject private var player: StreamPlayer
     @State private var selectedTab: AppTab = .home
+    @State private var showingStatus = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -29,14 +30,15 @@ struct RootView: View {
                 .tag(AppTab.settings)
         }
         .tint(.green)
-        .alert("Bilgi", isPresented: Binding(
-            get: { state.statusMessage != nil },
-            set: { if !$0 { state.clearStatus() } }
-        )) {
+        .onChange(of: state.statusMessage) { _, newValue in
+            showingStatus = newValue != nil
+        }
+        .alert("Bilgi", isPresented: $showingStatus) {
             Button("Tamam") { state.clearStatus() }
         } message: {
             Text(state.statusMessage ?? "")
         }
+
         .overlay(alignment: .bottom) {
             MiniPlayerBar()
         }
