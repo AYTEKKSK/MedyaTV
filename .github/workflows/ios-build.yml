@@ -54,12 +54,22 @@ jobs:
     runs-on: macos-15
     needs: verify
     timeout-minutes: 45
-    if: github.event_name == 'workflow_dispatch' || secrets.APPLE_ID != ''
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_DEVICE_BUILD == 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Secret kontrolu
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+        run: |
+          if [ -z "$APPLE_ID" ]; then
+            echo '::notice::APPLE_ID secret tanimli degil; cihaz derlemesi atlandi.'
+            echo 'SKIP_DEVICE=1' >> "$GITHUB_ENV"
+          fi
+
       - name: Cihaz icin derle
+        if: env.SKIP_DEVICE != '1'
         env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
@@ -80,6 +90,7 @@ jobs:
             2>&1 | tee build-device.log
 
       - name: IPA paketle
+        if: env.SKIP_DEVICE != '1'
         run: |
           set -euo pipefail
           APP_PATH=$(find "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' | head -1)
@@ -95,6 +106,7 @@ jobs:
           echo 'IPA hazir'
 
       - name: IPA yükle
+        if: env.SKIP_DEVICE != '1'
         uses: actions/upload-artifact@v4
         with:
           name: MedyaTV-ipa
