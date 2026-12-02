@@ -1,8 +1,8 @@
 import SwiftUI
 import MapKit
 
-/// Navigasyon sekmesi: MapKit haritası ve konum arama.
-struct NavigationView: View {
+/// Navigasyon sekmesi: MapKit haritasi ve konum arama.
+struct MapNavigationView: View {
     @StateObject private var model = NavigationModel()
 
     var body: some View {
@@ -46,7 +46,7 @@ struct NavigationView: View {
     }
 }
 
-/// Harfa ve arama durumunu yöneten model.
+/// Harfa ve arama durumunu yoneten model.
 final class NavigationModel: ObservableObject {
     @Published var region = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 41.0082, longitude: 28.9784),
@@ -54,15 +54,14 @@ final class NavigationModel: ObservableObject {
     )
     @Published var query: String = ""
 
-    private let searchService = MKLocalSearch()
-
     func search() {
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = query
         request.region = region
 
-        searchService.search(request) { [weak self] response, _ in
-            guard let self, let response, let item = response.mapItems.first else { return }
+        let service = MKLocalSearch(request: request)
+        service.start { response, _ in
+            guard let item = response?.mapItems.first else { return }
             DispatchQueue.main.async {
                 self.region = MKCoordinateRegion(
                     center: item.placemark.coordinate,

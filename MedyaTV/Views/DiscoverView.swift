@@ -7,7 +7,7 @@ struct DiscoverView: View {
     @State private var browserURL: URL?
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     section(title: "Videolar") {
@@ -153,30 +153,4 @@ struct DiscoverView: View {
                  webURL: "https://tubitv.com",
                  logoURL: "https://tubitv.com/favicon.ico")
     ]
-}
-
-/// Bir video / bağlantı satırı.
-struct VideoRow: View {
-    let video: VideoItem
-
-    var body: some View {
-        HStack(spacing: 12) {
-            ChannelLogoView(url: video.logoURL, name: video.title)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(video.title).font(.body).foregroundColor(.white)
-                if let subtitle = video.subtitle {
-                    Text(subtitle).font(.caption).foregroundColor(.gray)
-                }
-            }
-            Spacer()
-            Image(systemName: "play.circle.fill")
-                .foregroundColor(.green)
-                .font(.title3)
-        }
-        .padding(.vertical, 6)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            // Keşfet sekmesindeki bağlantılar Favoriler ekranından açılır.
-        }
-    }
 }

@@ -5,7 +5,7 @@ struct FavoritesView: View {
     @EnvironmentObject private var state: AppState
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Group {
                 if state.favorites.isEmpty {
                     emptyState

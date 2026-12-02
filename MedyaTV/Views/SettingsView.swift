@@ -7,7 +7,7 @@ struct SettingsView: View {
     @AppStorage("language.followSystem") private var followSystem = true
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text("Tercihler")) {
                     LabeledContent("Dil", value: followSystem ? "Sistemi İzle" : "Türkçe")
@@ -22,8 +22,8 @@ struct SettingsView: View {
 
                 Section(header: Text("Hakkında")) {
                     LabeledContent("Sürüm", value: appVersion)
-                    LabeledContent("Kanal sayısı", value: "\(state.channels.count)"),
-                    LabeledContent("Liste sayısı", value: "\(state.playlists.count)"),
+                    LabeledContent("Kanal sayısı", value: "\(state.channels.count)")
+                    LabeledContent("Liste sayısı", value: "\(state.playlists.count)")
                 }
             }
             .navigationTitle("Ayarlar")

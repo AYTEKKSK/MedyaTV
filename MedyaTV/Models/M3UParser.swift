@@ -43,11 +43,13 @@ enum M3UParser {
                     continue
                 }
                 // Bazı listeler kanal adını "#all" gibi bir çapa ile ekler.
-                if let fragment = url.fragment {
-                    url.fragment = nil
-                    if fragment != "all", !fragment.isEmpty, let stripped = URL(string: fragment) {
-                        url = stripped
-                    }
+                // URL.fragment salt-okunur olduğu için yeni URL kurulur.
+                if let fragment = url.fragment,
+                   fragment != "all",
+                   !fragment.isEmpty,
+                   var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+                    components.fragment = nil
+                    url = components.url ?? url
                 }
                 channels.append(
                     Channel(name: name,

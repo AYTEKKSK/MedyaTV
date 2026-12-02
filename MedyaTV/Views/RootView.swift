@@ -16,7 +16,7 @@ struct RootView: View {
                 .tabItem { Label("Favoriler", systemImage: "heart.fill") }
                 .tag(AppTab.favorites)
 
-            NavigationView()
+            MapNavigationView()
                 .tabItem { Label("Navigasyon", systemImage: "map.fill") }
                 .tag(AppTab.navigation)
 

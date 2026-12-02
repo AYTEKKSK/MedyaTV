@@ -9,7 +9,7 @@ struct AddPlaylistSheet: View {
     @State private var url: String = ""
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text("Liste adı")) {
                     TextField("Örn. Türkçe Kanallar", text: $name)
