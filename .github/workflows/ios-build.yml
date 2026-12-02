@@ -5,6 +5,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+env:
+  PROJECT: MedyaTV.xcodeproj
+  SCHEME: MedyaTV
+
 jobs:
   verify:
     name: Kod dogrulama (Simulator)
@@ -13,35 +17,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Proje listesi
-        run: xcodebuild -list -project MedyaTV.xcodeproj
+        run: xcodebuild -list -project "$PROJECT"
+
       - name: Simulator derle
         run: |
           set -o pipefail
-          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)['devices']
-          best=None
-          for runtime, devices in d.items():
-              if 'iOS' not in runtime: continue
-              for dev in devices:
-                  if dev.get('isAvailable') and 'iPhone' in dev.get('name',''):
-                      best = dev['udid']; break
-              if best: break
-          print(best or '')
-          ")
-          if [ -z "$DEVICE_ID" ]; then
-            DESTINATION='generic/platform=iOS Simulator'
-          else
-            DESTINATION="id=$DEVICE_ID"
+          DESTINATION='generic/platform=iOS Simulator'
+          if command -v xcrun >/dev/null 2>&1; then
+            UDID=$(xcrun simctl list devices available | grep -m1 'iPhone' | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+            if [ -n "$UDID" ]; then
+              DESTINATION="id=$UDID"
+            fi
           fi
+          echo "Destination: $DESTINATION"
           xcodebuild build \
-            -project MedyaTV.xcodeproj \
-            -scheme MedyaTV \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
             -destination "$DESTINATION" \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee build.log
+
       - name: Log
         if: always()
         uses: actions/upload-artifact@v4
@@ -52,16 +50,16 @@ jobs:
           if-no-files-found: ignore
 
   device:
-    name: Cihaz derleme + IPA
+    name: Cihaz derleme ve IPA
     runs-on: macos-15
     needs: verify
     timeout-minutes: 45
-    if: ${{ secrets.APPLE_ID != '' }}
+    if: github.event_name == 'workflow_dispatch' || secrets.APPLE_ID != ''
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Cihaz icin derle (imzalı)
+      - name: Cihaz icin derle
         env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
@@ -69,8 +67,8 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build \
-            -project MedyaTV.xcodeproj \
-            -scheme MedyaTV \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
@@ -79,7 +77,6 @@ jobs:
             -allowProvisioningDeviceRegistration \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             CODE_SIGN_STYLE=Automatic \
-            PRODUCT_BUNDLE_IDENTIFIER="${{ secrets.BUNDLE_ID }}" \
             2>&1 | tee build-device.log
 
       - name: IPA paketle
@@ -87,13 +84,15 @@ jobs:
           set -euo pipefail
           APP_PATH=$(find "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' | head -1)
           if [ -z "$APP_PATH" ]; then
-            echo "::error::.app bulunamadi"
+            echo '::error::.app bulunamadi'
             exit 1
           fi
+          echo "Uygulama: $APP_PATH"
           mkdir -p "$RUNNER_TEMP/Payload"
           cp -R "$APP_PATH" "$RUNNER_TEMP/Payload/"
           cd "$RUNNER_TEMP"
           zip -qr MedyaTV.ipa Payload
+          echo 'IPA hazir'
 
       - name: IPA yükle
         uses: actions/upload-artifact@v4
